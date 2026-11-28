@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gobble Run — a turkey escape game</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #241407;
+    color: #fff6e6;
+    font: 16px/1.5 system-ui, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px 12px 26px;
+    box-sizing: border-box;
+  }
+  h1 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+  }
+  p.hint {
+    margin: 0 0 12px;
+    color: #d9c9ae;
+    font-size: 14px;
+    text-align: center;
+  }
+  canvas {
+    width: min(1120px, 100%);
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    background: #fde8c8;
+    touch-action: none;
+  }
+  .touch {
+    display: none;
+    gap: 10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .touch button {
+    font: 700 17px system-ui, sans-serif;
+    padding: 13px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: #ffb43a;
+    color: #231a05;
+    min-width: 92px;
+  }
+  .touch button:active {
+    background: #e89b1d;
+  }
+  @media (pointer: coarse) {
+    .touch {
+      display: flex;
+    }
+  }
+</style>
+<script type="module" src="src/main.js"></script>
+</head>
+<body>
+<h1>Gobble Run</h1>
+<p class="hint">Thanksgiving is coming and Farmer Hank has the carving knife. Run Gus the turkey 1,000 m to the freedom gate: jump the bales, fences, knives and ovens, duck the branches, grab corn to keep ahead. Keys: ↑ / SPACE jump (twice to flap), ↓ duck, ← → ease off or surge, P pause.</p>
+<canvas id="game" width="1280" height="720"></canvas>
+<div class="touch">
+  <button data-hold="left" type="button">◀ Ease</button>
+  <button data-tap="jump" type="button">Jump</button>
+  <button data-hold="duck" type="button">Duck</button>
+  <button data-hold="right" type="button">Surge ▶</button>
+</div>
+</body>
+</html>
